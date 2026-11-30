@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Кофейня «Арча» — демо AI-бота</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://storage.googleapis.com/mychatbot-widget-assets/v1/style.css">
+<style>
+:root{--c:#8B5A2B;--bg:#f7f2ec;--ink:#1b1f24;--mu:#5d6670;--card:#ffffff;--line:rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Manrope",system-ui,-apple-system,Arial,sans-serif}
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:10px 16px}
+.bar b{color:#ffd27a}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{padding:56px 0 36px}
+.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:800;color:var(--c)}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:10px 0 14px;font-weight:800}
+.lead{font-size:18px;color:var(--mu);max-width:56ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:8px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card .p{font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}
+.card p{margin:6px 0 0;color:var(--mu);font-size:14px}
+h2{font-size:24px;margin:0 0 14px}
+.try{background:var(--card);border:2px dashed var(--c);border-radius:16px;padding:20px;margin:0 0 40px}
+.try ul{margin:8px 0 0;padding-left:20px}
+.try li{margin:4px 0}
+.info{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mu);font-size:15px;padding-bottom:80px}
+footer{border-top:1px solid var(--line);padding:18px 0 100px;color:var(--mu);font-size:13px}
+</style>
+</head>
+<body>
+<div class="bar">Это демо AI-бота. <b>Нажмите на чат в правом нижнем углу</b> и напишите как клиент.</div>
+<div class="wrap">
+<header>
+  <div class="kicker">Кофейня · Бишкек</div>
+  <h1>Кофейня «Арча»</h1>
+  <p class="lead">Кофе, завтраки весь день и домашние десерты. Доставка по центру за 40–60 минут.</p>
+</header>
+<h2>Меню</h2>
+<div class="grid">
+  <div class="card"><h3>Капучино</h3><div class="p">190 сом</div><p>Также латте 210, раф 240, американо 150</p></div>
+  <div class="card"><h3>Сырники</h3><div class="p">290 сом</div><p>Завтраки весь день: омлет 270, гранола 250</p></div>
+  <div class="card"><h3>Чизкейк</h3><div class="p">260 сом</div><p>Медовик 220, круассан 140</p></div>
+  <div class="card"><h3>Доставка</h3><div class="p">150 сом</div><p>Бесплатно от 1 500 сом</p></div>
+</div>
+<div class="try">
+  <h2>Спросите у бота, например:</h2>
+  <ul>
+    <li>Хочу 2 капучино и чизкейк с доставкой</li>
+    <li>Забронируйте столик на 4 человек в субботу в 19:00</li>
+    <li>Есть у вас пицца?</li>
+  </ul>
+</div>
+<div class="info">
+  <span>ул. Киевская 120</span>
+  <span>Ежедневно 08:00–22:00</span>
+  <span>Wi-Fi и веранда</span>
+</div>
+</div>
+<footer><div class="wrap">Демонстрационный проект: компания и цены вымышлены. Бот работает по-настоящему.</div></footer>
+
+<script src="https://storage.googleapis.com/mychatbot-widget-assets/v1/widget.js"></script>
+<div id="my-chat-widget-container"></div>
+<script>
+  MyChatBot.mount('#my-chat-widget-container', {
+    account_id: "6ea39483-8c28-4b70-be88-0e4adb660d11",
+    widget_id: "archa-demo",
+    api_url: 'https://api.mychatbot.app',
+    assistant_name: "Кофейня «Арча»",
+    color: "#8B5A2B",
+    lang: 'ru',
+    ad_widget_title: "Кофейня «Арча»",
+    ad_widget_description: "Меню, заказ и бронь 24/7",
+    ad_popup_messages: ["Закажите кофе с доставкой ☕"]
+  });
+</script>
+</body>
+</html>
