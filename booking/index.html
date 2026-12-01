@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SM TAP Book: онлайн-запись для мастеров</title>
+<meta name="description" content="Онлайн-запись для мастеров и салонов: клиенты записываются сами 24/7, вы ведёте календарь и клиентов с телефона. 14 дней бесплатно.">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="SM TAP Book">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script src="config.js"></script>
+<script>if(window.SMTAP_CFG&&SMTAP_CFG.supabaseUrl)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
+<style>
+@font-face{font-family:"Steelfish";src:url(../assets/steelfish.otf) format("opentype");font-weight:400;font-display:swap}
+:root{--bg:#0a0a0b;--s1:#121214;--s2:#1a1a1d;--s3:#232327;--line:#26262a;--line2:#34343a;--tx:#ececef;--mu:#8f8f98;--ac:#d4271c;--ac2:#ff4a3d;--ok:#3ecf8e;--serif:"Steelfish","Arial Narrow",Impact,sans-serif;--sans:"Manrope",system-ui,-apple-system,Arial,sans-serif;--r:10px;--R:18px;--glow:rgba(212,39,28,.22);--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
+:root[data-theme=light]{--bg:#f3f3f5;--s1:#fff;--s2:#e9e9ee;--s3:#dedee4;--line:#dcdce2;--line2:#c9c9d1;--tx:#0f0f12;--mu:#5d5d68;--ac:#c4231a;--ac2:#e0372b;--ok:#13895a;--glow:rgba(196,35,26,.14);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+@media(min-width:600px){body{background:radial-gradient(900px 500px at 50% -10%,var(--glow),transparent 70%),var(--bg)}}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--s2);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;width:100%;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ac);color:#fff}
+:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+
+#app{max-width:440px;margin:0 auto;min-height:100dvh;position:relative;background:var(--bg);display:flex;flex-direction:column}
+@media(min-width:600px){#app{margin:28px auto;min-height:calc(100dvh - 56px);border:1px solid var(--line);border-radius:34px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 18px 10px;position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.02em;font-size:13px;text-transform:uppercase}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--s1);border:1px solid var(--line);flex:none}
+.icon-btn svg{width:18px;height:18px}
+main{flex:1;padding:4px 18px 110px;overflow-x:hidden}
+.h1{font:400 clamp(44px,13vw,58px)/.92 var(--serif);text-transform:uppercase;letter-spacing:.01em}
+.h2{font:400 30px/1 var(--serif);text-transform:uppercase;letter-spacing:.02em}
+.kick{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.mu{color:var(--mu)}
+.ac{color:var(--ac2)}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1;min-width:0}
+.mt8{margin-top:8px}.mt14{margin-top:14px}.mt20{margin-top:20px}.mt28{margin-top:28px}.mt40{margin-top:40px}
+small.d{display:block;color:var(--mu);font-size:13px}
+
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--R);padding:16px}
+.next{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--s2),var(--s1));border-color:var(--line2)}
+.next::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(var(--glow),transparent 70%);pointer-events:none}
+.next .time{font:400 54px/.9 var(--serif);color:var(--tx)}
+.alert{border-color:var(--ac);background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 14%,var(--s1)),var(--s1))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.stat b{display:block;font:400 30px/1 var(--serif);margin-top:6px}
+.bar{height:4px;background:var(--s3);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;width:100%;transition:border-color .2s,transform .15s}
+.item:active{transform:scale(.99)}
+.item:hover{border-color:var(--line2)}
+.item .t{font:400 24px/1 var(--serif);min-width:52px}
+.item .nm{font-weight:700}
+.item small{display:block;color:var(--mu);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--s3);font-weight:800;flex:none;font-size:14px}
+.tag{font-size:11px;font-weight:700;padding:4px 8px;border-radius:20px;background:var(--s3);color:var(--mu);white-space:nowrap}
+.tag.on{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac2)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.tag.bad{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac2)}
+.st-cancel{opacity:.45}.st-cancel .nm{text-decoration:line-through}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:14px;font-weight:700;background:var(--s2);border:1px solid var(--line);transition:transform .15s,background .2s;text-align:center;line-height:1.2}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 10px 30px -10px var(--ac)}
+.btn.pri:hover{background:var(--ac2)}
+.btn.w{width:100%}
+.btn.sm{height:38px;padding:0 14px;border-radius:10px;font-size:13px}
+.btn:disabled{opacity:.4;pointer-events:none}
+.lnk{color:var(--ac2);font-weight:700}
+
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:10}
+@media(min-width:600px){.nav{position:absolute;bottom:0}}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:600;color:var(--mu)}
+.nav button svg{width:22px;height:22px}
+.nav button.on{color:var(--tx)}
+.nav button.on svg{color:var(--ac2)}
+.fab{position:fixed;right:max(18px,calc(50% - 202px));bottom:calc(86px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;background:var(--ac);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -8px var(--ac);z-index:9}
+@media(min-width:600px){.fab{position:absolute;right:18px}}
+.fab svg{width:24px;height:24px}
+.demo-bar{display:block;background:var(--ac);color:#fff;text-align:center;font-size:13px;font-weight:700;padding:8px 12px}
+
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 6px;scroll-snap-type:x mandatory}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:52px;padding:8px 0;border-radius:14px;background:var(--s1);border:1px solid var(--line);text-align:center;scroll-snap-align:start;position:relative}
+.day small{display:block;font-size:11px;color:var(--mu);font-weight:600;text-transform:uppercase}
+.day b{font:400 26px/1.1 var(--serif)}
+.day.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.day.on small{color:rgba(255,255,255,.8)}
+.day.off{opacity:.35}
+.day .pip{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--ac2)}
+.day.on .pip{background:#fff}
+
+.tl{position:relative;margin-top:14px;border-top:1px solid var(--line)}
+.tl .hr{height:64px;border-bottom:1px solid var(--line);display:flex}
+.tl .hr span{width:46px;font-size:11px;color:var(--mu);font-weight:600;transform:translateY(-8px);background:var(--bg);height:14px;padding-right:6px}
+.tl .hr div{flex:1;cursor:copy}
+.ev{position:absolute;left:50px;right:0;border-radius:10px;padding:6px 10px;overflow:hidden;font-size:12px;text-align:left;border-left:3px solid;transition:filter .2s}
+.ev:hover{filter:brightness(1.1)}
+.ev b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.noshow{background:repeating-linear-gradient(135deg,var(--s2),var(--s2) 6px,var(--s1) 6px,var(--s1) 12px)!important;opacity:.7}
+.ev.done{opacity:.6}
+.now{position:absolute;left:44px;right:0;height:2px;background:var(--ac2);z-index:2;pointer-events:none}
+.now::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--ac2)}
+.blk{position:absolute;left:50px;right:0;background:repeating-linear-gradient(45deg,transparent,transparent 5px,var(--line) 5px,var(--line) 6px);border-radius:10px;display:grid;place-items:center;font-size:11px;color:var(--mu);font-weight:600;pointer-events:none}
+
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--mu)}
+.search input{padding-left:40px;border-radius:14px;background:var(--s1)}
+
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;opacity:0;transition:opacity .25s;backdrop-filter:blur(2px);display:none}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:440px;max-height:90dvh;overflow:auto;background:var(--s1);border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));z-index:21;transition:transform .32s var(--ease)}
+.sheet.open{transform:translate(-50%,0)}.sheet-bg.open{opacity:1}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line2);margin:0 auto 14px}
+.fld{display:block;margin-top:12px}
+.fld>span{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 14px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-weight:600;font-size:14px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.toggle{width:46px;height:28px;border-radius:20px;background:var(--s3);position:relative;flex:none;transition:background .2s}
+.toggle::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.toggle.on{background:var(--ac)}.toggle.on::after{transform:translateX(18px)}
+.set{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-160%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:40;transition:transform .3s var(--ease);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.empty{text-align:center;padding:34px 10px;color:var(--mu);border:1px dashed var(--line2);border-radius:var(--R)}
+.loader{display:grid;place-items:center;min-height:60dvh}
+.loader i{width:34px;height:34px;border-radius:50%;border:3px solid var(--s3);border-top-color:var(--ac);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* landing */
+.hero{padding:calc(20px + env(safe-area-inset-top)) 0 10px}
+.feat{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.feat:last-child{border-bottom:0}
+.feat .n{font:400 28px/1 var(--serif);color:var(--ac2)}
+.price{position:relative;overflow:hidden}
+.price .big{font:400 64px/.9 var(--serif)}
+.price ul{list-style:none;margin-top:14px;display:grid;gap:6px}
+.price li::before{content:"✓  ";color:var(--ok);font-weight:800}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--s2);text-align:left}
+.plan.on{border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}
+.plan b{display:block;font:400 34px/1 var(--serif);margin-top:6px}
+.qr{display:block;width:100%;max-width:220px;margin:14px auto 4px;border-radius:14px}
+.total{display:flex;align-items:baseline;justify-content:space-between;padding:16px;border-radius:16px;background:var(--s2);border:1px solid var(--line)}
+.total b{font:400 44px/1 var(--serif)}
+.pm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;background:var(--s2);border:1px solid var(--line);transition:border-color .2s}
+.pm:hover{border-color:var(--line2)}
+.pm .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--s3);font-weight:800;font-size:13px;flex:none}
+.pm .v{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.pm .cp{font-size:12px;font-weight:700;color:var(--ac2);flex:none}
+.pm.done .cp{color:var(--ok)}
+.or{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:12px;font-weight:600;margin:16px 0 10px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.secure{color:var(--mu);font-size:12px;margin-top:10px;text-align:center;line-height:1.5}
+.brands{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.brands span{font-size:11px;font-weight:800;letter-spacing:.04em;padding:6px 10px;border-radius:8px;background:var(--s2);border:1px solid var(--line);color:var(--mu)}
+
+/* client booking page */
+.cover{position:relative;margin:0 -18px;padding:calc(26px + env(safe-area-inset-top)) 18px 26px;background:radial-gradient(420px 260px at 85% 0%,var(--glow),transparent 70%),linear-gradient(180deg,var(--s1),var(--bg));border-bottom:1px solid var(--line)}
+.logo{flex:none;width:64px;height:64px;border-radius:20px;background:var(--ac);color:#fff;display:grid;place-items:center;font:400 34px/1 var(--serif);box-shadow:0 10px 30px -8px var(--ac)}
+.steps{display:flex;gap:6px;margin:18px 0 4px}
+.steps i{flex:1;height:3px;border-radius:3px;background:var(--s3)}
+.steps i.on{background:var(--ac)}
+.svc{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);transition:border-color .2s}
+.svc:hover{border-color:var(--line2)}
+.svc .pr{font:400 24px/1 var(--serif);white-space:nowrap}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots .chip{text-align:center;padding:11px 0}
+.sticky-cta{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.okmark{width:84px;height:84px;border-radius:50%;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);display:grid;place-items:center;margin:40px auto 20px}
+.okmark svg{width:40px;height:40px}
+.fade{animation:fade .35s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="loader"><i></i></div></div>
+<div class="sheet-bg" id="sbg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= config & mode ================= */
+const CFG=Object.assign({priceMonth:590,priceYear:4900,trialDays:14,supportWhatsApp:"",instagram:"",tgBot:"",onlinePayment:false,payRecipient:"",payMethods:[],payQr:"../assets/pay-qr.jpg"},window.SMTAP_CFG||{});
+const CLOUD=!!(CFG.supabaseUrl&&CFG.supabaseKey&&window.supabase);
+const sb=CLOUD?supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey):null;
+let MODE=CLOUD&&!sessionStorage.getItem("smtap-demo")?"cloud":"demo";
+let USER=null,S=null,PUB=null;
+
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jsq=s=>esc(JSON.stringify(String(s??"")));
+const pad=n=>String(n).padStart(2,"0");
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const toM=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
+const fromM=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const today=()=>ds(new Date());
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const uid=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const num=n=>Number(n).toLocaleString("ru-RU");
+const som=n=>num(n)+" сом";
+const digits=s=>String(s||"").replace(/\D/g,"");
+const WD=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+const MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const MON1=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const human=s=>{const d=pd(s);const t=today();const p=s===t?"Сегодня, ":s===addD(t,1)?"Завтра, ":WD[d.getDay()]+", ";return p+d.getDate()+" "+MON[d.getMonth()]};
+const initials=n=>String(n||"?").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+const daysLeft=()=>S&&S.biz&&S.biz.paidUntil?Math.ceil((new Date(S.biz.paidUntil)-Date.now())/864e5):99;
+const pageUrl=slug=>location.origin+location.pathname+(MODE==="cloud"?"#/b/"+slug:"#/book");
+const ICON={
+ today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ clients:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg>',
+ settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>',
+ link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>'
+};
+const COLORS=["#d4271c","#e8833a","#c9a227","#3ecf8e","#3a8ee8","#9b6cf0","#e05c9a"];
+const PRESETS={
+  barber:["Барбершоп",[["Мужская стрижка",60,800],["Стрижка + борода",90,1200],["Оформление бороды",30,500],["Детская стрижка",45,600]]],
+  nails:["Маникюр",[["Маникюр с покрытием",90,1200],["Педикюр с покрытием",90,1500],["Снятие покрытия",30,300],["Наращивание ногтей",150,2000]]],
+  brows:["Брови и ресницы",[["Коррекция бровей",30,500],["Окрашивание бровей",45,700],["Ламинирование ресниц",60,1200],["Наращивание ресниц",120,1800]]],
+  hair:["Парикмахер",[["Женская стрижка",60,1000],["Окрашивание",150,3500],["Укладка",45,800],["Мужская стрижка",45,600]]],
+  massage:["Массаж",[["Классический массаж",60,1500],["Массаж спины",30,800],["Антицеллюлитный массаж",60,1800]]],
+  cosmo:["Косметолог",[["Чистка лица",90,2000],["Пилинг",45,1500],["Консультация",30,0]]],
+  other:["Другое",[["Консультация",60,1000]]]
+};
+
+/* ================= demo data ================= */
+const KEY="smtap-book-v2";
+function seed(){
+  const t=today();
+  const services=PRESETS.barber[1].concat([["Камуфляж седины",30,700]]).map((s,i)=>({id:"s"+i,name:s[0],dur:s[1],price:s[2],color:COLORS[[0,1,4,3,5][i]],active:true}));
+  const names=[["Нурлан Асанов","+996 700 112 233"],["Бекзат Токтосунов","+996 555 304 870"],["Эрлан Жумабеков","+996 777 920 145"],["Тимур Садыков","+996 550 667 021"],["Данияр Осмонов","+996 702 448 519"],["Алмаз Каримов","+996 509 231 774"],["Руслан Иманалиев","+996 772 805 360"],["Санжар Абдыкадыров","+996 559 118 402"]];
+  const clients=names.map((n,i)=>({id:"c"+i,name:n[0],phone:n[1],note:i===1?"Любит покороче на висках":""}));
+  const b=(c,s,d,st,status="booked",src="online")=>{const sv=services[s];return {id:uid(),clientId:"c"+c,serviceId:sv.id,date:addD(t,d),start:st,dur:sv.dur,price:sv.price,status,source:src,comment:""}};
+  const bookings=[b(0,0,0,"10:00","done","manual"),b(1,1,0,"11:30","done"),b(2,2,0,"13:30"),b(3,0,0,"15:00"),b(4,3,0,"16:30"),b(5,1,0,"18:00"),
+    b(6,0,1,"11:00"),b(7,4,1,"12:30"),b(0,2,1,"17:00"),b(2,1,2,"10:30"),b(1,0,3,"14:00"),b(3,2,4,"12:00"),
+    b(0,0,-7,"12:00","done"),b(1,0,-14,"11:00","done"),b(2,0,-10,"16:00","noshow"),b(5,1,-5,"13:00","done"),b(6,3,-3,"10:00","done"),b(0,1,-21,"15:00","done")];
+  return {biz:{id:"demo",name:"Barber 996",master:"Азамат",about:"Стрижки и бороды без спешки. Кофе за счёт заведения.",addr:"Бишкек, ул. Киевская 95",phone:"+996 550 229 007",slug:"barber996",start:"10:00",end:"20:00",step:30,lunch:"14:00",lunchOn:true,off:[0],paused:false,horizon:21,tg:"",paidUntil:null,plan:"demo"},services,clients,bookings};
+}
+function loadDemo(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.biz)S=seed();saveDemo()}
+function saveDemo(){if(MODE==="demo")localStorage.setItem(KEY,JSON.stringify(S))}
+
+/* ================= cloud mapping ================= */
+const BIZMAP={name:"name",master:"master",about:"about",addr:"addr",phone:"phone",slug:"slug",category:"category",start:"start_t",end:"end_t",step:"step",lunch:"lunch",lunchOn:"lunch_on",off:"off",paused:"paused",horizon:"horizon",tg:"tg_chat"};
+const fromBiz=r=>{const o={id:r.id,paidUntil:r.paid_until,plan:r.plan};for(const k in BIZMAP)o[k]=r[BIZMAP[k]];return o};
+const toBiz=p=>{const o={};for(const k in p)if(BIZMAP[k])o[BIZMAP[k]]=p[k];return o};
+const fromBk=r=>({id:r.id,clientId:r.client_id,serviceId:r.service_id,date:r.date,start:r.start_t,dur:r.dur,price:r.price,status:r.status,source:r.source,comment:r.comment||""});
+const BKMAP={clientId:"client_id",serviceId:"service_id",date:"date",start:"start_t",dur:"dur",price:"price",status:"status",source:"source",comment:"comment"};
+const toBk=p=>{const o={};for(const k in p)if(BKMAP[k])o[BKMAP[k]]=p[k];return o};
+
+let loading=null;
+function loadCloud(){
+  if(loading)return loading;
+  loading=(async()=>{
+    const {data:b,error}=await sb.from("businesses").select("*").maybeSingle();
+    if(error)throw error;
+    if(!b){S={biz:null};return}
+    const since=addD(today(),-180);
+    const [sv,cl,bk,adm,od]=await Promise.all([
+      sb.from("services").select("*").order("sort").order("name"),
+      sb.from("clients").select("id,name,phone,note").order("name"),
+      sb.from("bookings").select("*").gte("date",since),
+      sb.rpc("is_admin"),
+      sb.from("orders").select("id,plan,amount,card,paid_at").eq("status","paid").order("paid_at",{ascending:false}).limit(24)]);
+    for(const r of [sv,cl,bk])if(r.error)throw r.error;
+    S={biz:fromBiz(b),services:sv.data,clients:cl.data,bookings:bk.data.map(fromBk),isAdmin:!!adm.data,orders:od.data||[]};
+  })().finally(()=>loading=null);
+  return loading;
+}
+const ERR={busy:"Это время только что заняли, выберите другое",closed:"Запись сейчас закрыта",too_many:"У вас уже есть 3 активные записи",bad_contact:"Проверьте имя и телефон",bad_date:"Эта дата недоступна",day_off:"В этот день мастер не работает",bad_time:"Это время недоступно",bad_service:"Услуга недоступна",not_found:"Страница не найдена"};
+const errText=e=>{const m=(e&&e.message)||"";for(const k in ERR)if(m.includes(k))return ERR[k];if(m.includes("duplicate")||(e&&e.code==="23505"))return "Такая ссылка уже занята";if(m.includes("Failed to fetch"))return "Нет интернета";if(m.includes("Invalid login"))return "Неверная почта или пароль";if(m.includes("already registered"))return "Эта почта уже зарегистрирована. Войдите.";if(m.includes("Password should"))return "Пароль минимум 6 символов";return "Ошибка: "+m};
+
+/* one data layer for demo + cloud: update local state first, then the server */
+const DB={
+  async run(q){
+    if(MODE!=="cloud"){saveDemo();return true}
+    const {error}=await q;
+    if(error){console.error(error);toast(errText(error));S=null;render();return false}
+    return true;
+  },
+  biz(p){Object.assign(S.biz,p);return this.run(MODE==="cloud"&&sb.from("businesses").update(toBiz(p)).eq("id",S.biz.id))},
+  addBk(b){S.bookings.push(b);return this.run(MODE==="cloud"&&sb.from("bookings").insert({id:b.id,business_id:S.biz.id,...toBk(b)}))},
+  updBk(id,p){Object.assign(S.bookings.find(x=>x.id===id),p);return this.run(MODE==="cloud"&&sb.from("bookings").update(toBk(p)).eq("id",id))},
+  addCl(c){S.clients.push(c);return this.run(MODE==="cloud"&&sb.from("clients").insert({id:c.id,business_id:S.biz.id,name:c.name,phone:c.phone,note:c.note}))},
+  updCl(id,p){Object.assign(S.clients.find(x=>x.id===id),p);return this.run(MODE==="cloud"&&sb.from("clients").update(p).eq("id",id))},
+  addSv(s){S.services.push(s);return this.run(MODE==="cloud"&&sb.from("services").insert({...s,business_id:S.biz.id,sort:S.services.length}))},
+  updSv(id,p){Object.assign(S.services.find(x=>x.id===id),p);return this.run(MODE==="cloud"&&sb.from("services").update(p).eq("id",id))}
+};
+const activeSvcs=()=>S.services.filter(s=>s.active!==false);
+const svc=id=>S.services.find(x=>x.id===id)||{name:"Услуга удалена",dur:30,price:0,color:"#888"};
+const cli=id=>S.clients.find(x=>x.id===id)||{name:"Клиент",phone:"",note:""};
+const bDur=b=>b.dur||svc(b.serviceId).dur;
+const bPrice=b=>b.price??svc(b.serviceId).price;
+const dayB=d=>S.bookings.filter(b=>b.date===d).sort((a,b)=>toM(a.start)-toM(b.start));
+const live=b=>b.status!=="cancel";
+
+/* free slots: shared by owner app and client page */
+function slotsCore(B,busy,date,dur){
+  if(B.off.includes(pd(date).getDay()))return [];
+  const bz=busy.filter(x=>x.date===date).map(x=>[toM(x.start),toM(x.start)+x.dur]);
+  if(B.lunchOn)bz.push([toM(B.lunch),toM(B.lunch)+60]);
+  const out=[],e=toM(B.end),lim=date===today()?nowM()+15:-1;
+  for(let m=toM(B.start);m+dur<=e;m+=B.step){if(m<=lim)continue;if(bz.some(([a,z])=>m<z&&m+dur>a))continue;out.push(fromM(m))}
+  return out;
+}
+const freeSlots=(date,dur,ignoreId)=>slotsCore(S.biz,S.bookings.filter(b=>live(b)&&b.id!==ignoreId).map(b=>({date:b.date,start:b.start,dur:bDur(b)})),date,dur);
+
+/* ================= ui primitives ================= */
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
+function openSheet(html){$("#sheet").innerHTML='<div class="grab"></div>'+html;$("#sheet").classList.add("open");$("#sbg").style.display="block";requestAnimationFrame(()=>$("#sbg").classList.add("open"))}
+function closeSheet(){$("#sheet").classList.remove("open");$("#sbg").classList.remove("open");setTimeout(()=>$("#sbg").style.display="none",250)}
+const sheetOpen=()=>$("#sheet").classList.contains("open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+function toggleTheme(){const r=document.documentElement;r.dataset.theme=r.dataset.theme==="light"?"dark":"light";localStorage.setItem("theme",r.dataset.theme);render()}
+const themeBtn=()=>`<button class="icon-btn" onclick="toggleTheme()" aria-label="Сменить тему">${document.documentElement.dataset.theme==="light"?ICON.moon:ICON.sun}</button>`;
+const statusTag=s=>({booked:'<span class="tag on">Записан</span>',done:'<span class="tag ok">Пришёл</span>',noshow:'<span class="tag bad">Не пришёл</span>',cancel:'<span class="tag">Отменён</span>'})[s];
+const icon=(k,s=18)=>ICON[k].replace("<svg",`<svg width="${s}" height="${s}"`);
+const loader=()=>{$("#app").innerHTML='<div class="loader"><i></i></div>'};
+async function busyBtn(btn,fn){btn.disabled=true;const t=btn.innerHTML;btn.innerHTML="…";try{await fn()}finally{if(btn.isConnected){btn.disabled=false;btn.innerHTML=t}}}
+
+/* ================= router ================= */
+let calDate=today(),q="";
+function go(h){if(location.hash==="#"+h)render();else location.hash=h}
+window.addEventListener("hashchange",()=>{closeSheet();render()});
+async function render(){
+  const h=location.hash.slice(1)||"/";
+  const [,view="",arg]=h.split("/");
+  if(view==="b")return renderBook(arg);
+  if(view==="book")return renderBook(null);
+  if(MODE==="cloud"){
+    if(!USER)return view==="login"||view==="signup"?vAuth(view):vLanding();
+    if(!S){loader();try{await loadCloud()}catch(e){console.error(e);$("#app").innerHTML=`<main><div class="empty mt40">Не удалось загрузить данные.<br>${esc(errText(e))}<br><br><button class="btn" onclick="render()">Повторить</button></div></main>`;return}}
+    if(!S.biz)return vSetup();
+  }else if(!S)loadDemo();
+  window.scrollTo(0,0);
+  const views={today:vToday,cal:vCal,clients:vClients,client:()=>vClient(arg),settings:vSettings,admin:vAdmin,paid:()=>vPaid(arg),payfail:()=>vPaid(arg,true)};
+  const body=(views[view]||vToday)();
+  const tab=view==="client"?"clients":["admin","paid","payfail"].includes(view)?"settings":(views[view]?view:"today");
+  $("#app").innerHTML=`
+  ${CLOUD&&MODE==="demo"?`<a class="demo-bar" href="#" onclick="exitDemo();return false">Это демо. Создать свой кабинет бесплатно →</a>`:""}
+  <header class="top"><div class="brand"><i></i>SM TAP Book</div><div class="row">${themeBtn()}</div></header>
+  <main class="fade">${body}</main>
+  ${tab==="cal"||tab==="today"?`<button class="fab" onclick="newBooking()" aria-label="Новая запись">${ICON.plus}</button>`:""}
+  <nav class="nav">${[["today","Сегодня"],["cal","Календарь"],["clients","Клиенты"],["settings","Профиль"]].map(([k,l])=>`<button class="${tab===k?"on":""}" onclick="go('/${k}')">${ICON[k]}${l}</button>`).join("")}</nav>`;
+  if(tab==="cal")afterCal();
+  if(view==="admin")loadAdmin();
+}
+function enterDemo(){sessionStorage.setItem("smtap-demo","1");MODE="demo";S=null;go("/today")}
+function exitDemo(){sessionStorage.removeItem("smtap-demo");MODE="cloud";S=null;go(USER?"/today":"/signup")}
+
+/* ================= landing & auth (cloud) ================= */
+function vLanding(){
+  const feats=[["Клиенты записываются сами","Ссылка в Instagram, WhatsApp и на NFC-визитке. Клиент выбирает услугу и время за 30 секунд, без регистрации."],
+    ["Календарь в телефоне","Все записи по дням, перенос и отмена в одно касание. Обед и выходные закрыты автоматически."],
+    ["Меньше неявок","Напоминание клиенту в WhatsApp одной кнопкой, отметки «пришёл» и «не пришёл»."],
+    ["База клиентов","История визитов, сколько потратил, заметки. Позвонить или написать прямо из карточки."],
+    ["Уведомления в Telegram","Новая запись — сразу сообщение вам в Telegram."]];
+  $("#app").innerHTML=`<main class="fade" style="padding-bottom:40px">
+  <div class="hero row"><div class="brand"><i></i>SM TAP Book</div><span class="sp"></span>${themeBtn()}</div>
+  <div class="kick mt28">Для барберов, мастеров маникюра, бровистов, массажистов</div>
+  <h1 class="h1 mt14">Онлайн-запись<br><span class="ac">без звонков</span><br>и переписок</h1>
+  <p class="mu mt14" style="font-size:16px">Клиенты записываются сами 24/7, а вы видите весь день в телефоне. Без приложений для клиента и без комиссии.</p>
+  <a class="btn pri w mt20" href="#/signup">Попробовать ${CFG.trialDays} дней бесплатно</a>
+  <div class="g2 mt8"><button class="btn" onclick="enterDemo()">Посмотреть демо</button><a class="btn" href="#/login">Войти</a></div>
+  <div class="card mt28" style="padding:4px 16px">${feats.map((f,i)=>`<div class="feat"><span class="n">0${i+1}</span><div><b>${f[0]}</b><small class="d">${f[1]}</small></div></div>`).join("")}</div>
+  <div class="card price next mt28"><div class="kick">Один тариф, всё включено</div>
+    <div class="row mt14" style="align-items:flex-end"><span class="big">${num(CFG.priceMonth)}</span><span class="mu" style="padding-bottom:6px">сом / месяц</span></div>
+    <div class="mu mt8">или ${som(CFG.priceYear)} за год — выгоднее на ${Math.round((1-CFG.priceYear/(CFG.priceMonth*12))*100)}%</div>
+    <ul><li>Безлимит записей и клиентов</li><li>Своя страница записи</li><li>Календарь и база клиентов</li><li>Уведомления в Telegram</li><li>Без комиссии с записей</li></ul>
+    <a class="btn pri w mt20" href="#/signup">Начать бесплатно</a>
+    <p class="mu mt8" style="font-size:12px;text-align:center">${CFG.trialDays} дней бесплатно, карта не нужна</p></div>
+  <div class="card mt14 row"><span class="logo" style="width:46px;height:46px;font-size:20px;border-radius:14px">TAP</span><span class="sp"><b>С NFC-визиткой SM TAP</b><small class="d">Клиент прикладывает телефон к карточке и сразу попадает на вашу запись.</small></span></div>
+  <p class="mu mt28" style="text-align:center;font-size:13px">Вопросы: <a class="lnk" target="_blank" rel="noopener" href="https://wa.me/${esc(CFG.supportWhatsApp)}">WhatsApp</a>${CFG.instagram?` · <a class="lnk" target="_blank" rel="noopener" href="https://instagram.com/${esc(CFG.instagram)}">Instagram</a>`:""}</p>
+  </main>`;
+}
+function vAuth(kind){
+  const up=kind==="signup";
+  $("#app").innerHTML=`<main class="fade" style="padding-bottom:40px">
+  <div class="hero row"><a class="icon-btn" href="#/" aria-label="Назад">${ICON.back}</a><span class="sp"></span>${themeBtn()}</div>
+  <h1 class="h1 mt20">${up?"Создать<br>кабинет":"Вход"}</h1>
+  <p class="mu mt8">${up?`${CFG.trialDays} дней бесплатно. Настройка займёт 2 минуты.`:"Рады видеть снова."}</p>
+  <form onsubmit="doAuth(event,'${kind}')">
+  <label class="fld"><span>Электронная почта</span><input id="au-e" type="email" autocomplete="email" required></label>
+  <label class="fld"><span>Пароль</span><input id="au-p" type="password" minlength="6" autocomplete="${up?"new-password":"current-password"}" required></label>
+  <button class="btn pri w mt20" id="au-b">${up?"Зарегистрироваться":"Войти"}</button></form>
+  <p class="mu mt20" style="text-align:center">${up?'Уже есть кабинет? <a class="lnk" href="#/login">Войти</a>':'Нет кабинета? <a class="lnk" href="#/signup">Зарегистрироваться</a><br><br><a class="lnk" href="#" onclick="resetPw();return false">Забыли пароль?</a>'}</p>
+  </main>`;
+}
+async function doAuth(e,kind){
+  e.preventDefault();
+  const email=$("#au-e").value.trim(),password=$("#au-p").value;
+  await busyBtn($("#au-b"),async()=>{
+    const r=kind==="signup"?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email,password});
+    if(r.error)return toast(errText(r.error));
+    if(kind==="signup"&&!r.data.session){openSheet(`<h3 class="h2">Проверьте почту</h3><p class="mu mt14">Мы отправили письмо на <b style="color:var(--tx)">${esc(email)}</b>. Нажмите ссылку в письме, и кабинет откроется.</p><button class="btn w mt20" onclick="closeSheet()">Понятно</button>`);return}
+    USER=r.data.user;S=null;go("/today");
+  });
+}
+async function resetPw(){const email=($("#au-e")?.value||"").trim();if(!email)return toast("Введите почту выше");
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});toast(error?errText(error):"Письмо для смены пароля отправлено")}
+function newPwSheet(){openSheet(`<h3 class="h2">Новый пароль</h3><label class="fld"><span>Пароль</span><input id="np" type="password" minlength="6" autocomplete="new-password"></label><button class="btn pri w mt20" onclick="busyBtn(this,async()=>{const {error}=await sb.auth.updateUser({password:$('#np').value});if(error)return toast(errText(error));closeSheet();toast('Пароль обновлён')})">Сохранить</button>`)}
+async function logout(){if(!confirm("Выйти из кабинета?"))return;await sb.auth.signOut();USER=null;S=null;go("/")}
+
+/* ================= onboarding ================= */
+const TR={а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"h",ц:"c",ч:"ch",ш:"sh",щ:"sh",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya",ң:"n",ө:"o",ү:"u"};
+const slugify=s=>String(s).toLowerCase().split("").map(c=>TR[c]??c).join("").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,30);
+let setupCat="barber";
+function vSetup(){
+  $("#app").innerHTML=`<main class="fade" style="padding-bottom:40px">
+  <div class="hero row"><div class="brand"><i></i>SM TAP Book</div><span class="sp"></span><button class="btn sm" onclick="logout()">Выйти</button></div>
+  <div class="kick mt20">Шаг 1 из 1</div><h1 class="h1 mt8">Ваша<br>страница записи</h1>
+  <label class="fld mt20"><span>Название (салон, студия или ваше имя)</span><input id="su-n" placeholder="Например, Barber 996" oninput="if(!$('#su-s').dataset.t)$('#su-s').value=slugify(this.value);suHint()"></label>
+  <label class="fld"><span>Ваше имя, как мастера</span><input id="su-m" placeholder="Азамат"></label>
+  <label class="fld"><span>Телефон / WhatsApp</span><input id="su-p" type="tel" placeholder="+996 ___ ___ ___"></label>
+  <label class="fld"><span>Адрес</span><input id="su-a" placeholder="Бишкек, ул. ..."></label>
+  <div class="fld"><span>Чем занимаетесь? Добавим типовые услуги, цены поменяете потом</span><div class="chips" id="su-c">${Object.entries(PRESETS).map(([k,v])=>`<button class="chip ${k===setupCat?"on":""}" onclick="setupCat='${k}';document.querySelectorAll('#su-c .chip').forEach(x=>x.classList.toggle('on',x===this))">${v[0]}</button>`).join("")}</div></div>
+  <label class="fld"><span>Адрес ссылки</span><input id="su-s" oninput="this.dataset.t=1;this.value=slugify(this.value);suHint()" placeholder="barber996"></label>
+  <small class="d mt8" id="su-h"></small>
+  <button class="btn pri w mt20" onclick="busyBtn(this,doSetup)">Создать страницу</button>
+  </main>`;
+}
+function suHint(){$("#su-h").textContent=pageUrl($("#su-s").value||"…").replace(/^https?:\/\//,"")}
+async function doSetup(){
+  const name=$("#su-n").value.trim(),slug=$("#su-s").value;
+  if(!name)return toast("Введите название");
+  if(!/^[a-z0-9][a-z0-9-]{2,29}$/.test(slug))return toast("Ссылка: от 3 латинских букв или цифр");
+  const {data,error}=await sb.from("businesses").insert({name,slug,master:$("#su-m").value.trim(),phone:$("#su-p").value.trim(),addr:$("#su-a").value.trim(),category:setupCat}).select().single();
+  if(error)return toast(errText(error));
+  const svcs=PRESETS[setupCat][1].map((s,i)=>({business_id:data.id,name:s[0],dur:s[1],price:s[2],color:COLORS[i%COLORS.length],sort:i}));
+  await sb.from("services").insert(svcs);
+  S=null;toast("Готово! Ваша страница записи создана");go("/today");
+}
+
+/* ================= install as app ================= */
+let installEvt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(location.hash.includes("today"))render()});
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+function installCard(){
+  if(isStandalone()||localStorage.getItem("smtap-install-hide")||!(installEvt||isIOS()))return "";
+  return `<div class="card mt14"><div class="row"><img src="icon-180.png" alt="" width="44" height="44" style="border-radius:12px;flex:none"><span class="sp"><b>Установите приложение</b><small class="d">Значок на экране телефона, открывается без браузера</small></span><button class="icon-btn" onclick="localStorage.setItem('smtap-install-hide',1);render()" aria-label="Скрыть">✕</button></div><button class="btn pri w mt14" onclick="doInstall()">Установить SM TAP Book</button></div>`;
+}
+async function doInstall(){
+  if(installEvt){installEvt.prompt();const r=await installEvt.userChoice;installEvt=null;if(r.outcome==="accepted")toast("Готово! Ищите значок на экране");render();return}
+  openSheet(`<h3 class="h2">Установка на iPhone</h3><ol class="mt14" style="padding-left:18px;display:grid;gap:10px"><li>Откройте эту страницу в <b>Safari</b>.</li><li>Нажмите <b>«Поделиться»</b> (квадрат со стрелкой вверх) внизу экрана.</li><li>Выберите <b>«На экран „Домой“»</b> и нажмите <b>«Добавить»</b>.</li></ol><p class="mu mt14">На экране появится значок SM TAP Book. Приложение будет открываться на весь экран, как обычное.</p><button class="btn pri w mt20" onclick="closeSheet()">Понятно</button>`);
+}
+
+/* ================= Today ================= */
+function subCard(){
+  if(MODE!=="cloud")return "";
+  const d=daysLeft(),B=S.biz;
+  if(d<=0)return `<div class="card alert mt14"><b>Подписка закончилась</b><small class="d">Клиенты не могут записаться онлайн. Ваши данные сохранены.</small><button class="btn pri w mt14" onclick="paySheet()">Оплатить</button></div>`;
+  if(B.plan==="trial")return `<button class="card mt14 row" style="width:100%;text-align:left" onclick="paySheet()"><span class="sp"><b>Пробный период: ${d} дн.</b><small class="d">Потом ${som(CFG.priceMonth)} в месяц</small></span><span class="tag on">Оплатить</span></button>`;
+  if(d<=5)return `<button class="card alert mt14 row" style="width:100%;text-align:left" onclick="paySheet()"><span class="sp"><b>Подписка заканчивается через ${d} дн.</b><small class="d">Продлите, чтобы запись не остановилась</small></span><span class="tag on">Продлить</span></button>`;
+  return "";
+}
+function vToday(){
+  const t=today(),list=dayB(t),L=list.filter(live),now=nowM(),B=S.biz;
+  const next=L.find(b=>b.status==="booked"&&toM(b.start)+bDur(b)>now);
+  const earned=L.filter(b=>b.status==="done").reduce((s,b)=>s+bPrice(b),0);
+  const expected=L.filter(b=>b.status!=="noshow").reduce((s,b)=>s+bPrice(b),0);
+  const off=B.off.includes(new Date().getDay());
+  const work=Math.max(1,toM(B.end)-toM(B.start)-(B.lunchOn?60:0));
+  const used=L.filter(b=>b.status!=="noshow").reduce((s,b)=>s+bDur(b),0);
+  const load=off?0:Math.min(100,Math.round(used/work*100));
+  const hr=new Date().getHours(),hello=hr<12?"Доброе утро":hr<18?"Добрый день":"Добрый вечер";
+  const tmr=dayB(addD(t,1)).filter(b=>b.status==="booked");
+  return `
+  <div class="kick">${human(t)}</div>
+  <h1 class="h1 mt8">${hello}${B.master?`,<br><span class="ac">${esc(B.master)}</span>`:""}</h1>
+  ${subCard()}
+  ${installCard()}
+  ${B.paused?`<div class="card mt14 row alert"><span class="sp">Онлайн-запись на паузе</span><button class="btn sm" onclick="togglePause()">Включить</button></div>`:""}
+  ${next?`
+  <button class="card next mt20" style="width:100%;text-align:left;display:block" onclick="openBooking('${next.id}')">
+    <div class="kick">Следующий клиент${toM(next.start)<=now?' · <span class="ac">сейчас</span>':""}</div>
+    <div class="row mt14" style="align-items:flex-end"><div class="time">${next.start}</div><div class="sp"></div><span class="tag on">${bDur(next)} мин</span></div>
+    <div class="mt14" style="font-weight:800;font-size:18px">${esc(cli(next.clientId).name)}</div>
+    <div class="mu">${esc(svc(next.serviceId).name)} · ${som(bPrice(next))}</div>
+  </button>`:`<div class="card mt20 next"><div class="kick">Следующий клиент</div><div class="mt8" style="font-weight:700">${off?"Сегодня выходной. Отдыхайте.":"На сегодня записей больше нет"}</div></div>`}
+  <div class="stats mt14">
+    <div class="stat"><span class="kick">Записей</span><b>${L.length}</b></div>
+    <div class="stat"><span class="kick">Заработано</span><b>${num(earned)}</b><small class="mu" style="font-size:11px">из ${num(expected)}</small></div>
+    <div class="stat"><span class="kick">Загрузка</span><b>${load}%</b><div class="bar"><i style="width:${load}%"></i></div></div>
+  </div>
+  ${tmr.length?`<button class="card mt14 row" style="width:100%;text-align:left" onclick="remindSheet()"><span class="icon-btn">${ICON.bell}</span><span class="sp"><b>Напомнить на завтра</b><small class="d">${tmr.length} клиент(ов) · WhatsApp в одно касание</small></span><span class="tag on">${tmr.length}</span></button>`:""}
+  <div class="row mt28"><h2 class="h2">Записи дня</h2><span class="sp"></span><button class="btn sm" onclick="go('/cal')">Календарь</button></div>
+  <div class="list mt14">${list.length?list.map(itemB).join(""):'<div class="empty">Пока пусто. Поделитесь ссылкой на запись в Instagram или приложите SM TAP-визитку.</div>'}</div>
+  <button class="card mt20 row" style="width:100%;text-align:left" onclick="shareSheet()">
+    <span class="icon-btn">${ICON.link}</span><span class="sp"><b>Ваша страница записи</b><small class="d" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(pageUrl(B.slug).replace(/^https?:\/\//,""))}</small></span><span class="tag on">Поделиться</span>
+  </button>`;
+}
+function itemB(b){const s=svc(b.serviceId),c=cli(b.clientId);
+  return `<button class="item st-${b.status}" onclick="openBooking('${b.id}')"><span class="t">${b.start}</span><span class="dot" style="background:${s.color}"></span><span class="sp"><span class="nm">${esc(c.name)}</span><small>${esc(s.name)} · ${bDur(b)} мин${b.source==="online"?" · онлайн":""}</small></span>${statusTag(b.status)}</button>`}
+const waLink=(phone,text)=>`https://wa.me/${digits(phone)}${text?"?text="+encodeURIComponent(text):""}`;
+const remindText=b=>`Здравствуйте, ${cli(b.clientId).name.split(" ")[0]}! Напоминаем о записи ${human(b.date).toLowerCase()} в ${b.start} — ${svc(b.serviceId).name}, ${S.biz.name}${S.biz.addr?", "+S.biz.addr:""}. Если планы изменились, пожалуйста, напишите нам.`;
+function remindSheet(){const L=dayB(addD(today(),1)).filter(b=>b.status==="booked");
+  openSheet(`<h3 class="h2">Напоминания на завтра</h3><p class="mu mt8">Нажмите — откроется WhatsApp с готовым текстом.</p><div class="list mt14">${L.map(b=>{const c=cli(b.clientId);return digits(c.phone)?`<a class="item" target="_blank" rel="noopener" href="${waLink(c.phone,remindText(b))}" onclick="this.querySelector('.tag').textContent='Отправлено';this.querySelector('.tag').className='tag ok'"><span class="t">${b.start}</span><span class="sp"><span class="nm">${esc(c.name)}</span><small>${esc(svc(b.serviceId).name)}</small></span><span class="tag on">WhatsApp</span></a>`:`<div class="item"><span class="t">${b.start}</span><span class="sp"><span class="nm">${esc(c.name)}</span><small>нет телефона</small></span></div>`}).join("")}</div>`)}
+
+/* ================= Calendar ================= */
+const HPX=64;
+function vCal(){
+  const B=S.biz,start=toM(B.start),end=toM(B.end),h0=Math.floor(start/60)*60;
+  const days=Array.from({length:35},(_,i)=>addD(addD(today(),-3),i));
+  const L=dayB(calDate).filter(live),off=B.off.includes(pd(calDate).getDay());
+  let hours="";for(let m=h0;m<end;m+=60)hours+=`<div class="hr"><span>${fromM(m)}</span><div onclick="tapTL(event,${m})"></div></div>`;
+  const y=m=>(m-h0)/60*HPX;
+  const ev=L.map(b=>{const s=svc(b.serviceId),c=cli(b.clientId),m=toM(b.start),d=bDur(b);
+    return `<button class="ev ${b.status}" style="top:${y(m)+1}px;height:${Math.max(20,d/60*HPX-3)}px;background:color-mix(in srgb,${s.color} 20%,var(--s1));border-color:${s.color}" onclick="openBooking('${b.id}')"><b>${b.start} ${esc(c.name)}</b>${d>=45?`<span class="mu">${esc(s.name)}</span>`:""}</button>`}).join("");
+  const lunch=B.lunchOn?`<div class="blk" style="top:${y(toM(B.lunch))}px;height:${HPX}px">Обед</div>`:"";
+  const nowLine=calDate===today()&&nowM()>=start&&nowM()<=end?`<div class="now" id="nowl" style="top:${y(nowM())}px"></div>`:"";
+  const sum=L.filter(b=>b.status!=="noshow").reduce((s,b)=>s+bPrice(b),0);
+  return `
+  <div class="row"><h1 class="h1" style="font-size:48px">${MON1[pd(calDate).getMonth()]}</h1><span class="sp"></span>${calDate!==today()?`<button class="btn sm" onclick="setCal('${today()}')">Сегодня</button>`:""}</div>
+  <div class="days mt14">${days.map(d=>{const dd=pd(d),has=dayB(d).some(live);return `<button class="day ${d===calDate?"on":""} ${B.off.includes(dd.getDay())?"off":""}" data-d="${d}" onclick="setCal('${d}')"><small>${WD[dd.getDay()]}</small><b>${dd.getDate()}</b>${has?'<span class="pip"></span>':""}</button>`}).join("")}</div>
+  <div class="row mt14"><span class="mu">${human(calDate)}</span><span class="sp"></span><span class="tag">${L.length} зап. · ${som(sum)}</span></div>
+  ${off?`<div class="empty mt14">Выходной день. Клиенты не смогут записаться онлайн.<br><br><button class="btn sm" onclick="newBooking('${calDate}')">Всё равно записать</button></div>`:`<div class="tl">${hours}${lunch}${ev}${nowLine}</div>`}`;
+}
+function afterCal(){const d=document.querySelector(`.day[data-d="${calDate}"]`);d&&d.scrollIntoView({inline:"center",block:"nearest"});const n=$("#nowl");n&&window.scrollTo({top:n.getBoundingClientRect().top-260})}
+function setCal(d){calDate=d;render()}
+function tapTL(e,hm){const r=e.currentTarget.getBoundingClientRect();const m=hm+Math.floor((e.clientY-r.top)/HPX*60/S.biz.step)*S.biz.step;newBooking(calDate,fromM(m))}
+
+/* ================= bookings ================= */
+function newBooking(date,time){
+  date=date||(location.hash.includes("cal")?calDate:today());
+  const sv=activeSvcs();
+  if(!sv.length){toast("Сначала добавьте услугу в профиле");return go("/settings")}
+  openSheet(`<h3 class="h2">Новая запись</h3>
+  <label class="fld"><span>Клиент</span><input id="nb-name" list="cl" placeholder="Имя клиента" autocomplete="off" oninput="pickClient()"><datalist id="cl">${S.clients.map(c=>`<option value="${esc(c.name)}">`).join("")}</datalist></label>
+  <label class="fld"><span>Телефон</span><input id="nb-phone" type="tel" placeholder="+996 ___ ___ ___"></label>
+  <label class="fld"><span>Услуга</span><select id="nb-svc" onchange="nbSlots()">${sv.map(s=>`<option value="${s.id}">${esc(s.name)} · ${s.dur} мин · ${som(s.price)}</option>`).join("")}</select></label>
+  <div class="g2"><label class="fld"><span>Дата</span><input id="nb-date" type="date" value="${date}" onchange="nbSlots()"></label><label class="fld"><span>Время</span><input id="nb-time" type="time" step="${S.biz.step*60}" value="${time||""}" onchange="nbSlots()"></label></div>
+  <div class="fld"><span>Свободно</span><div class="chips" id="nb-slots"></div></div>
+  <button class="btn pri w mt20" onclick="busyBtn(this,saveNew)">Записать</button>`);
+  nbSlots();
+}
+function pickClient(){const c=S.clients.find(c=>c.name===$("#nb-name").value);if(c)$("#nb-phone").value=c.phone}
+function nbSlots(){const s=svc($("#nb-svc").value);const sl=freeSlots($("#nb-date").value,s.dur);
+  $("#nb-slots").innerHTML=sl.length?sl.slice(0,20).map(t=>`<button class="chip ${$("#nb-time").value===t?"on":""}" onclick="$('#nb-time').value='${t}';nbSlots()">${t}</button>`).join(""):'<span class="mu">Нет свободного времени</span>'}
+async function saveNew(){
+  const name=$("#nb-name").value.trim(),phone=$("#nb-phone").value.trim(),t=$("#nb-time").value,d=$("#nb-date").value,s=svc($("#nb-svc").value);
+  if(!name||!t||!d)return toast("Укажите клиента, дату и время");
+  const busy=S.bookings.some(b=>live(b)&&b.date===d&&toM(t)<toM(b.start)+bDur(b)&&toM(t)+s.dur>toM(b.start));
+  if(busy&&!confirm("Это время пересекается с другой записью. Всё равно записать?"))return;
+  const c=await upsertClient(name,phone);if(!c)return;
+  if(!await DB.addBk({id:uid(),clientId:c.id,serviceId:s.id,date:d,start:t,dur:s.dur,price:s.price,status:"booked",source:"manual",comment:""}))return;
+  closeSheet();calDate=d;toast("Запись добавлена");render();
+}
+async function upsertClient(name,phone){
+  let c=S.clients.find(c=>(digits(phone)&&digits(c.phone)===digits(phone))||c.name.toLowerCase()===name.toLowerCase());
+  if(c){if(phone&&!c.phone)await DB.updCl(c.id,{phone});return c}
+  c={id:uid(),name,phone,note:""};
+  return await DB.addCl(c)?c:null;
+}
+function openBooking(id){
+  const b=S.bookings.find(x=>x.id===id);if(!b)return;
+  const s=svc(b.serviceId),c=cli(b.clientId),tel=c.phone.replace(/[^\d+]/g,"");
+  openSheet(`<div class="row"><span class="av">${initials(c.name)}</span><div class="sp"><div style="font-weight:800;font-size:17px">${esc(c.name)}</div><div class="mu">${esc(c.phone)}</div></div>${statusTag(b.status)}</div>
+  <div class="card mt14" style="background:var(--s2)"><div class="row"><span class="dot" style="background:${s.color}"></span><b class="sp">${esc(s.name)}</b><span>${som(bPrice(b))}</span></div>
+  <div class="mu mt8">${human(b.date)} · ${b.start}–${fromM(toM(b.start)+bDur(b))} · ${b.source==="online"?"записался онлайн":"записан вручную"}</div>
+  ${b.comment?`<div class="mt8">💬 ${esc(b.comment)}</div>`:""}</div>
+  ${tel?`<div class="g2 mt14"><a class="btn" href="tel:${tel}">Позвонить</a><a class="btn" target="_blank" rel="noopener" href="${waLink(tel,remindText(b))}">WhatsApp</a></div>`:""}
+  <div class="kick mt20">Отметить</div>
+  <div class="g2 mt8"><button class="btn ${b.status==="done"?"pri":""}" onclick="setSt('${id}','done')">Пришёл</button><button class="btn ${b.status==="noshow"?"pri":""}" onclick="setSt('${id}','noshow')">Не пришёл</button></div>
+  <div class="g2 mt8"><button class="btn" onclick="moveBooking('${id}')">Перенести</button>
+    ${b.status==="cancel"?`<button class="btn" onclick="setSt('${id}','booked')">Восстановить</button>`:`<button class="btn" style="color:var(--ac2)" onclick="setSt('${id}','cancel')">Отменить</button>`}</div>
+  <button class="btn w mt8" onclick="go('/client/${c.id}')">Карточка клиента</button>`);
+}
+async function setSt(id,st){const b=S.bookings.find(x=>x.id===id);const ns=b.status===st&&st!=="booked"?"booked":st;
+  if(!await DB.updBk(id,{status:ns}))return;closeSheet();toast({done:"Отмечено: пришёл",noshow:"Отмечено: не пришёл",cancel:"Запись отменена",booked:"Запись активна"}[ns]);render()}
+function moveBooking(id){
+  const b=S.bookings.find(x=>x.id===id);
+  openSheet(`<h3 class="h2">Перенести</h3><div class="mu mt8">${esc(cli(b.clientId).name)} · ${esc(svc(b.serviceId).name)}</div>
+  <label class="fld"><span>Дата</span><input id="mv-date" type="date" value="${b.date}" onchange="mvSlots('${id}')"></label>
+  <div class="fld"><span>Время</span><div class="chips" id="mv-slots"></div></div>`);
+  mvSlots(id);
+}
+function mvSlots(id){const b=S.bookings.find(x=>x.id===id),d=$("#mv-date").value,sl=freeSlots(d,bDur(b),id);
+  $("#mv-slots").innerHTML=sl.length?sl.map(t=>`<button class="chip" onclick="doMove('${id}','${d}','${t}')">${t}</button>`).join(""):'<span class="mu">Нет свободного времени</span>'}
+async function doMove(id,d,t){if(!await DB.updBk(id,{date:d,start:t,status:"booked"}))return;closeSheet();calDate=d;toast("Перенесено на "+t);render()}
+
+/* ================= clients ================= */
+function stats(cid){const B=S.bookings.filter(b=>b.clientId===cid),done=B.filter(b=>b.status==="done");
+  return {all:B,visits:done.length,spent:done.reduce((s,b)=>s+bPrice(b),0),noshow:B.filter(b=>b.status==="noshow").length,last:done.map(b=>b.date).sort().pop()}}
+function vClients(){
+  return `<h1 class="h1">Клиенты</h1><div class="mu mt8">${S.clients.length} в базе</div>
+  <div class="search mt20">${ICON.search}<input placeholder="Имя или телефон" value="${esc(q)}" oninput="q=this.value;$('#cl-list').innerHTML=clientRows()"></div>
+  <div class="list mt14" id="cl-list">${clientRows()}</div>
+  <button class="btn w mt14" onclick="newClient()">${icon("plus")} Добавить клиента</button>`;
+}
+function clientRows(){const qq=q.toLowerCase(),qd=digits(q);
+  const list=S.clients.filter(c=>!q||c.name.toLowerCase().includes(qq)||(qd&&digits(c.phone).includes(qd))).sort((a,b)=>a.name.localeCompare(b.name,"ru"));
+  return list.length?list.map(c=>{const st=stats(c.id);return `<button class="item" onclick="go('/client/${c.id}')"><span class="av">${initials(c.name)}</span><span class="sp"><span class="nm">${esc(c.name)}</span><small>${st.visits} виз. · ${som(st.spent)}${st.last?" · был "+pd(st.last).getDate()+" "+MON[pd(st.last).getMonth()]:""}</small></span></button>`}).join(""):'<div class="empty">Никого не нашли</div>'}
+function vClient(id){
+  const c=cli(id),st=stats(id),tel=c.phone.replace(/[^\d+]/g,"");
+  const hist=st.all.slice().sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+  return `<button class="row mu" onclick="go('/clients')" style="font-weight:600">${icon("back")} Клиенты</button>
+  <div class="row mt20"><span class="av" style="width:64px;height:64px;font-size:22px;background:var(--ac);color:#fff">${initials(c.name)}</span><div class="sp"><h1 class="h2" style="font-size:36px">${esc(c.name)}</h1><div class="mu">${esc(c.phone)||"без телефона"}</div></div></div>
+  <div class="stats mt20"><div class="stat"><span class="kick">Визитов</span><b>${st.visits}</b></div><div class="stat"><span class="kick">Потратил</span><b>${num(st.spent)}</b></div><div class="stat"><span class="kick">Неявок</span><b class="${st.noshow?"ac":""}">${st.noshow}</b></div></div>
+  ${tel?`<div class="g2 mt14"><a class="btn" href="tel:${tel}">Позвонить</a><a class="btn" target="_blank" rel="noopener" href="${waLink(tel)}">WhatsApp</a></div>`:""}
+  <label class="fld mt20"><span>Заметка</span><textarea rows="2" placeholder="Предпочтения, аллергии" onchange="DB.updCl('${id}',{note:this.value}).then(ok=>ok&&toast('Сохранено'))">${esc(c.note)}</textarea></label>
+  <button class="btn pri w mt14" onclick="newBooking(today());$('#nb-name').value=${jsq(c.name)};pickClient()">Записать снова</button>
+  <h2 class="h2 mt28">История</h2>
+  <div class="list mt14">${hist.length?hist.map(b=>{const s=svc(b.serviceId);return `<button class="item st-${b.status}" onclick="openBooking('${b.id}')"><span class="dot" style="background:${s.color}"></span><span class="sp"><span class="nm">${esc(s.name)}</span><small>${human(b.date)} · ${b.start} · ${som(bPrice(b))}</small></span>${statusTag(b.status)}</button>`}).join(""):'<div class="empty">Визитов пока не было</div>'}</div>`;
+}
+function newClient(){openSheet(`<h3 class="h2">Новый клиент</h3><label class="fld"><span>Имя</span><input id="nc-n"></label><label class="fld"><span>Телефон</span><input id="nc-p" type="tel" placeholder="+996"></label><button class="btn pri w mt20" onclick="busyBtn(this,async()=>{if(!$('#nc-n').value.trim())return toast('Введите имя');const c=await upsertClient($('#nc-n').value.trim(),$('#nc-p').value.trim());if(c){closeSheet();go('/client/'+c.id)}})">Сохранить</button>`)}
+
+/* ================= settings ================= */
+function vSettings(){
+  const B=S.biz,d=daysLeft();
+  return `<h1 class="h1">Профиль</h1>
+  <button class="card mt20 row" style="width:100%;text-align:left" onclick="go(${jsq(MODE==="cloud"?"/b/"+B.slug:"/book")})"><span class="logo" style="width:52px;height:52px;font-size:28px">${esc(initials(B.name)[0])}</span><span class="sp"><b style="font-size:17px">${esc(B.name)}</b><small class="d" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(pageUrl(B.slug).replace(/^https?:\/\//,""))}</small></span><span class="tag on">Как видят клиенты</span></button>
+  <div class="g2 mt8"><button class="btn" onclick="shareSheet()">Поделиться</button><button class="btn" onclick="editBiz()">Изменить</button></div>
+
+  ${MODE==="cloud"?`<h2 class="h2 mt28">Подписка</h2>
+  <div class="card mt14 ${d<=0?"alert":""}"><div class="row"><span class="sp"><b>${d<=0?"Закончилась":B.plan==="trial"?"Пробный период":"Активна"}</b><small class="d">${d>0?"до "+new Date(B.paidUntil).toLocaleDateString("ru-RU")+" · осталось "+d+" дн.":"Клиенты не могут записаться онлайн"}</small></span><button class="btn sm ${d<=5||B.plan==="trial"?"pri":""}" onclick="paySheet()">${B.plan==="trial"||d<=0?"Оплатить":"Продлить"}</button></div>
+  ${(S.orders||[]).length?`<div class="kick mt20">История оплат</div>${S.orders.map(o=>`<div class="set" style="padding:10px 0"><span class="sp">${new Date(o.paid_at).toLocaleDateString("ru-RU")} · ${o.plan==="year"?"год":"месяц"}<small class="d">${esc(o.card||"карта")}</small></span><b>${som(o.amount)}</b></div>`).join("")}`:""}</div>`:""}
+
+  <h2 class="h2 mt28">Онлайн-запись</h2>
+  <div class="card mt14" style="padding:0 16px">
+    <div class="set"><span class="sp"><b>Принимать записи</b><small class="d">Выключите в отпуске</small></span><button class="toggle ${B.paused?"":"on"}" onclick="togglePause()" aria-label="Онлайн-запись"></button></div>
+    <div class="set"><span class="sp"><b>Часы работы</b><small class="d">${B.start}–${B.end}, шаг ${B.step} мин</small></span><button class="btn sm" onclick="editHours()">Изменить</button></div>
+    <div class="set"><span class="sp"><b>Обед</b><small class="d">${B.lunchOn?B.lunch+"–"+fromM(toM(B.lunch)+60):"Без перерыва"}</small></span><button class="toggle ${B.lunchOn?"on":""}" onclick="DB.biz({lunchOn:!S.biz.lunchOn}).then(render)" aria-label="Обед"></button></div>
+    <div class="set" style="display:block"><b>Выходные</b><div class="chips mt8">${[1,2,3,4,5,6,0].map(x=>`<button class="chip ${B.off.includes(x)?"on":""}" onclick="toggleOff(${x})">${WD[x]}</button>`).join("")}</div></div>
+    <div class="set"><span class="sp"><b>Запись вперёд</b><small class="d">Клиенты видят ${B.horizon} дн.</small></span><select style="width:auto" onchange="DB.biz({horizon:+this.value}).then(render)">${[7,14,21,30,60].map(n=>`<option ${n===B.horizon?"selected":""} value="${n}">${n} дн.</option>`).join("")}</select></div>
+  </div>
+
+  <div class="row mt28"><h2 class="h2">Услуги</h2><span class="sp"></span><button class="btn sm" onclick="editSvc()">+ Услуга</button></div>
+  <div class="list mt14">${activeSvcs().map(s=>`<button class="item" onclick="editSvc('${s.id}')"><span class="dot" style="background:${s.color}"></span><span class="sp"><span class="nm">${esc(s.name)}</span><small>${s.dur} мин</small></span><b>${som(s.price)}</b></button>`).join("")||'<div class="empty">Добавьте хотя бы одну услугу</div>'}</div>
+
+  ${MODE==="cloud"&&CFG.tgBot?`<h2 class="h2 mt28">Уведомления</h2>
+  <div class="card mt14"><b>Telegram</b><small class="d">${B.tg?"Подключено. Новые записи приходят вам в Telegram.":"Получайте сообщение о каждой новой записи."}</small>
+  ${B.tg?`<div class="g2 mt14"><button class="btn sm" onclick="sb.rpc('tg_test').then(()=>toast('Отправили тестовое сообщение'))">Проверить</button><button class="btn sm" onclick="DB.biz({tg:''}).then(render)">Отключить</button></div>`:`<button class="btn pri w mt14" onclick="tgSheet()">Подключить</button>`}</div>`:""}
+
+  <a class="card mt28 row" href="../#catalog"><span class="logo" style="width:44px;height:44px;font-size:20px;border-radius:14px">TAP</span><span class="sp"><b>NFC-визитка с вашей записью</b><small class="d">Клиент приложил телефон к карточке и сразу выбрал время. Заказать →</small></span></a>
+  ${S.isAdmin?`<button class="btn w mt20" onclick="go('/admin')">Админка: мастера и оплаты</button>`:""}
+  ${MODE==="cloud"?`<button class="btn w mt20" onclick="logout()">Выйти</button>`:`<button class="btn w mt20" onclick="if(confirm('Вернуть демо-данные? Изменения пропадут.')){localStorage.removeItem(KEY);S=null;render()}">Сбросить демо-данные</button>`}
+  ${CLOUD&&MODE==="demo"?`<button class="btn pri w mt8" onclick="exitDemo()">Создать свой кабинет</button>`:""}`;
+}
+async function togglePause(){if(await DB.biz({paused:!S.biz.paused}))toast(S.biz.paused?"Онлайн-запись на паузе":"Онлайн-запись включена");render()}
+function toggleOff(d){const o=S.biz.off.slice();o.includes(d)?o.splice(o.indexOf(d),1):o.push(d);DB.biz({off:o}).then(render)}
+function shareSheet(){const url=pageUrl(S.biz.slug);
+  const text=`Записаться ко мне онлайн: ${url}`;
+  openSheet(`<h3 class="h2">Ваша ссылка</h3><div class="card mt14" style="background:var(--s2);word-break:break-all;font-weight:700">${esc(url)}</div>
+  <button class="btn pri w mt14" onclick="navigator.clipboard.writeText(${jsq(url)}).then(()=>toast('Ссылка скопирована'),()=>toast('Скопируйте вручную'))">Скопировать</button>
+  <div class="g2 mt8"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">WhatsApp</a><a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(url)}">Telegram</a></div>
+  <button class="btn w mt8" onclick="go(${jsq(MODE==="cloud"?"/b/"+S.biz.slug:"/book")})">Открыть страницу</button>
+  <p class="mu mt14" style="font-size:13px">Добавьте ссылку в шапку Instagram и в автоответ WhatsApp Business. Так клиенты будут записываться без переписки.</p>`)}
+function editBiz(){const B=S.biz;openSheet(`<h3 class="h2">Страница записи</h3>
+  <label class="fld"><span>Название</span><input id="eb-name" value="${esc(B.name)}"></label>
+  <label class="fld"><span>Имя мастера</span><input id="eb-master" value="${esc(B.master)}"></label>
+  <label class="fld"><span>О себе</span><textarea id="eb-about" rows="2">${esc(B.about)}</textarea></label>
+  <label class="fld"><span>Адрес</span><input id="eb-addr" value="${esc(B.addr)}"></label>
+  <label class="fld"><span>Телефон</span><input id="eb-phone" type="tel" value="${esc(B.phone)}"></label>
+  <label class="fld"><span>Ссылка (латиница)</span><input id="eb-slug" value="${esc(B.slug)}" oninput="this.value=slugify(this.value)"></label>
+  <button class="btn pri w mt20" onclick="busyBtn(this,saveBiz)">Сохранить</button>`)}
+async function saveBiz(){const slug=$("#eb-slug").value;if(!/^[a-z0-9][a-z0-9-]{2,29}$/.test(slug))return toast("Ссылка: от 3 латинских букв или цифр");
+  if(await DB.biz({name:$("#eb-name").value.trim()||"Без названия",master:$("#eb-master").value.trim(),about:$("#eb-about").value.trim(),addr:$("#eb-addr").value.trim(),phone:$("#eb-phone").value.trim(),slug})){closeSheet();toast("Сохранено");render()}}
+function editHours(){const B=S.biz;openSheet(`<h3 class="h2">Часы работы</h3>
+  <div class="g2"><label class="fld"><span>Начало</span><input id="eh-s" type="time" value="${B.start}"></label><label class="fld"><span>Конец</span><input id="eh-e" type="time" value="${B.end}"></label></div>
+  <div class="g2"><label class="fld"><span>Шаг записи, мин</span><select id="eh-st">${[15,30,60].map(n=>`<option ${n===B.step?"selected":""}>${n}</option>`).join("")}</select></label><label class="fld"><span>Обед с</span><input id="eh-l" type="time" value="${B.lunch}"></label></div>
+  <button class="btn pri w mt20" onclick="busyBtn(this,async()=>{if($('#eh-s').value>=$('#eh-e').value)return toast('Конец должен быть позже начала');if(await DB.biz({start:$('#eh-s').value,end:$('#eh-e').value,step:+$('#eh-st').value,lunch:$('#eh-l').value})){closeSheet();render()}})">Сохранить</button>`)}
+let pickColor;
+function editSvc(id){const s=id?svc(id):{name:"",dur:60,price:1000,color:COLORS[S.services.length%COLORS.length]};pickColor=s.color;
+  openSheet(`<h3 class="h2">${id?"Услуга":"Новая услуга"}</h3>
+  <label class="fld"><span>Название</span><input id="es-n" value="${esc(s.name)}" placeholder="Например, маникюр"></label>
+  <div class="g2"><label class="fld"><span>Длительность, мин</span><select id="es-d">${[15,30,45,60,75,90,120,150,180,240].map(n=>`<option ${n===s.dur?"selected":""}>${n}</option>`).join("")}</select></label><label class="fld"><span>Цена, сом</span><input id="es-p" type="number" inputmode="numeric" min="0" value="${s.price}"></label></div>
+  <div class="fld"><span>Цвет в календаре</span><div class="chips">${COLORS.map(c=>`<button class="chip" style="width:38px;height:38px;padding:0;background:${c};border:2px solid ${c===s.color?"var(--tx)":c}" onclick="pickColor='${c}';document.querySelectorAll('#sheet .chips .chip').forEach(x=>x.style.borderColor=x===this?'var(--tx)':x.style.background)" aria-label="Цвет"></button>`).join("")}</div></div>
+  <button class="btn pri w mt20" onclick="busyBtn(this,()=>saveSvc('${id||""}'))">Сохранить</button>
+  ${id?`<button class="btn w mt8" style="color:var(--ac2)" onclick="if(confirm('Удалить услугу? Прошлые записи сохранятся.'))DB.updSv('${id}',{active:false}).then(()=>{closeSheet();render()})">Удалить</button>`:""}`)}
+async function saveSvc(id){const n=$("#es-n").value.trim();if(!n)return toast("Введите название");
+  const d={name:n,dur:+$("#es-d").value,price:Math.max(0,+$("#es-p").value||0),color:pickColor};
+  if(await(id?DB.updSv(id,d):DB.addSv({id:uid(),active:true,...d}))){closeSheet();render()}}
+function tgSheet(){openSheet(`<h3 class="h2">Telegram</h3>
+  <ol class="mt14" style="padding-left:18px;display:grid;gap:8px"><li>Откройте <a class="lnk" target="_blank" rel="noopener" href="https://t.me/${esc(CFG.tgBot)}">@${esc(CFG.tgBot)}</a> и нажмите <b>Start</b>.</li><li>Откройте <a class="lnk" target="_blank" rel="noopener" href="https://t.me/userinfobot">@userinfobot</a>, он пришлёт ваш ID (число).</li><li>Вставьте ID сюда.</li></ol>
+  <label class="fld"><span>Ваш Telegram ID</span><input id="tg-id" inputmode="numeric" placeholder="123456789"></label>
+  <button class="btn pri w mt20" onclick="busyBtn(this,async()=>{const v=$('#tg-id').value.trim();if(!/^-?\\d{5,}$/.test(v))return toast('ID — это число');if(await DB.biz({tg:v})){await sb.rpc('tg_test');closeSheet();toast('Готово! Проверьте Telegram');render()}})">Подключить</button>`)}
+
+/* ================= payment ================= */
+let payPlan="month",payQrOpen=false;
+const PLANS=()=>({month:{amt:CFG.priceMonth,days:31,t:"Месяц",per:"сом в месяц"},year:{amt:CFG.priceYear,days:366,t:"Год",per:"сом в год"}});
+const savePct=()=>Math.round((1-CFG.priceYear/(CFG.priceMonth*12))*100);
+function planCards(){const P=PLANS();return `<div class="plans mt14">
+    <button class="plan ${payPlan==="month"?"on":""}" onclick="payPlan='month';paySheet()"><span class="kick">Месяц</span><b>${num(P.month.amt)}</b><small class="d">сом / мес.</small></button>
+    <button class="plan ${payPlan==="year"?"on":""}" onclick="payPlan='year';paySheet()"><span class="kick">Год <span class="tag ok" style="padding:2px 6px">−${savePct()}%</span></span><b>${num(P.year.amt)}</b><small class="d">${som(Math.round(P.year.amt/12))} / мес.</small></button>
+  </div>`}
+function paySheet(){
+  if(MODE==="cloud"&&!CFG.onlinePayment)return manualPaySheet();
+  const P=PLANS()[payPlan],B=S.biz,d=daysLeft();
+  const from=MODE==="cloud"&&d>0?new Date(B.paidUntil):new Date();
+  const until=new Date(from.getTime()+P.days*864e5);
+  openSheet(`<h3 class="h2">Подписка SM TAP Book</h3>
+  ${planCards()}
+  <div class="card mt14" style="background:var(--s2);padding:0 16px">
+    <div class="set"><span class="sp mu">Тариф</span><b>${P.t}</b></div>
+    <div class="set"><span class="sp mu">Будет активна до</span><b>${until.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</b></div>
+    <div class="set"><span class="sp mu">К оплате</span><b style="font:400 34px/1 var(--serif)">${som(P.amt)}</b></div>
+  </div>
+  <button class="btn pri w mt20" id="paybtn" onclick="payCard(this)" style="height:56px;font-size:16px">🔒 Оплатить ${som(P.amt)}</button>
+  <div class="brands mt14"><span>VISA</span><span>Mastercard</span><span>Элкарт</span></div>
+  <p class="secure">Безопасная оплата через FreedomPay · 3-D Secure.<br>Данные карты вводятся на стороне банка и не попадают к нам.</p>
+  <p class="secure">Подписка включится автоматически сразу после оплаты.</p>`)}
+async function payCard(btn){
+  if(MODE!=="cloud"){toast("Это демо: оплата не проводится");return}
+  await busyBtn(btn,async()=>{
+    const {data,error}=await sb.functions.invoke("pay-init",{body:{plan:payPlan}});
+    let msg=data&&data.error;
+    if(error&&!msg){try{msg=(await error.context.json()).error}catch(e){msg="Не удалось начать оплату"}}
+    if(msg||!data||!data.url)return toast(msg||"Не удалось начать оплату");
+    sessionStorage.setItem("smtap-order",data.order);
+    location.href=data.url;
+  });
+}
+function vPaid(id,failed){
+  if(failed)return `<div style="text-align:center"><div class="okmark" style="background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac2)">✕</div><h1 class="h1" style="font-size:46px">Оплата не прошла</h1><p class="mu mt14">Деньги не списаны. Попробуйте ещё раз или другую карту.</p></div>
+    <button class="btn pri w mt28" onclick="go('/settings');setTimeout(paySheet,300)">Попробовать снова</button><button class="btn w mt8" onclick="go('/today')">В кабинет</button>`;
+  setTimeout(()=>pollOrder(id,0),1500);
+  return `<div style="text-align:center" id="paid-box"><div class="loader" style="min-height:180px"><i></i></div><h1 class="h1" style="font-size:42px">Проверяем оплату</h1><p class="mu mt14">Обычно это занимает несколько секунд.</p></div>`;
+}
+async function pollOrder(id,n){
+  if(!location.hash.startsWith("#/paid/"))return;
+  const {data}=await sb.from("orders").select("status,amount,days,card").eq("id",id).maybeSingle();
+  const box=$("#paid-box");if(!box)return;
+  if(data&&data.status==="paid"){S=null;await loadCloud();
+    box.innerHTML=`<div class="okmark">${ICON.ok}</div><h1 class="h1" style="font-size:46px">Оплачено</h1><p class="mu mt14">${som(data.amount)}${data.card?" · "+esc(data.card):""}</p>
+    <div class="card mt20"><b>Подписка активна до ${new Date(S.biz.paidUntil).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</b><small class="d">Клиенты могут записываться онлайн. Спасибо, что вы с нами!</small></div>
+    <button class="btn pri w mt20" onclick="go('/today')">В кабинет</button>`;return}
+  if(data&&data.status==="failed"){location.hash="#/payfail/"+id;return}
+  if(n<20)return setTimeout(()=>pollOrder(id,n+1),3000);
+  box.innerHTML=`<h1 class="h1" style="font-size:40px">Ждём подтверждение банка</h1><p class="mu mt14">Если деньги списались, подписка включится автоматически в течение нескольких минут.</p><button class="btn w mt20" onclick="go('/today')">В кабинет</button>`;
+}
+function manualPaySheet(){
+  const B=S.biz,amt=payPlan==="year"?CFG.priceYear:CFG.priceMonth;
+  const msg=`Оплата SM TAP Book: ${payPlan==="year"?"год":"месяц"}, ${som(amt)}. Страница: ${B.slug}. Почта: ${USER?USER.email:""}. Чек во вложении.`;
+  const methods=(CFG.payMethods||[]).filter(m=>m&&m.value);
+  const link="";
+  const manual=methods.length||CFG.payQr;
+  openSheet(`<h3 class="h2">Подписка SM TAP Book</h3>
+  ${planCards()}
+  <div class="total mt14"><span class="mu">К оплате</span><b>${som(amt)}</b></div>
+  ${manual?`<div class="kick mt20">Переведите любым удобным способом</div>
+  <div class="list mt8">
+    ${methods.map(m=>`<button class="pm" onclick="copyPay(this,${jsq(m.value)},${jsq(m.name)})"><span class="ic">${esc(initials(m.name))}</span><span class="sp"><b>${esc(m.name)}</b><small class="d">${esc(m.hint||"Перевод")}</small><span class="v">${esc(m.value)}</span></span><span class="cp">Копировать</span></button>`).join("")}
+    ${CFG.payQr?`<button class="pm" onclick="payQrOpen=!payQrOpen;paySheet()"><span class="ic">QR</span><span class="sp"><b>Оплатить по QR</b><small class="d">Любой банк Кыргызстана через ELQR</small></span><span class="cp">${payQrOpen?"Скрыть":"Показать"}</span></button>${payQrOpen?`<img class="qr" src="${esc(CFG.payQr)}" alt="QR-код ELQR для оплаты">`:""}`:""}
+  </div>
+  ${CFG.payRecipient?`<p class="mu mt8" style="font-size:13px">Получатель: ${esc(CFG.payRecipient)}</p>`:""}
+  <a class="btn ${link?"":"pri"} w mt20" target="_blank" rel="noopener" href="${waLink(CFG.supportWhatsApp,msg)}">Я оплатил — отправить чек</a>
+  <p class="mu mt8" style="font-size:12px;text-align:center">Включим подписку в течение часа после чека</p>`:""}`)}
+function copyPay(el,v,name){const ok=()=>{el.classList.add("done");el.querySelector(".cp").textContent="Скопировано";toast(`Скопировано. Откройте ${name} и вставьте`)};
+  navigator.clipboard?navigator.clipboard.writeText(v.replace(/\s/g,"")).then(ok,ok):ok()}
+
+/* ================= admin ================= */
+function vAdmin(){return `<button class="row mu" onclick="go('/settings')" style="font-weight:600">${icon("back")} Профиль</button><h1 class="h1 mt14">Админка</h1><div id="adm" class="mt20"><div class="loader" style="min-height:200px"><i></i></div></div>`}
+async function loadAdmin(){
+  const {data,error}=await sb.rpc("admin_list");
+  if(error)return $("#adm").innerHTML=`<div class="empty">${esc(errText(error))}</div>`;
+  const now=Date.now(),act=data.filter(r=>new Date(r.paid_until)>now);
+  const paid=act.filter(r=>r.plan==="paid"),trial=act.filter(r=>r.plan==="trial");
+  $("#adm").innerHTML=`<div class="stats"><div class="stat"><span class="kick">Платят</span><b>${paid.length}</b></div><div class="stat"><span class="kick">Пробный</span><b>${trial.length}</b></div><div class="stat"><span class="kick">Истекли</span><b class="ac">${data.length-act.length}</b></div></div>
+  <div class="card mt14"><span class="kick">Доход в месяц (примерно)</span><div class="h2 mt8" style="font-size:40px">${som(paid.length*CFG.priceMonth)}</div></div>
+  <div class="list mt20">${data.map(r=>{const d=Math.ceil((new Date(r.paid_until)-now)/864e5);return `<div class="card"><div class="row"><span class="sp"><b>${esc(r.name)}</b><small class="d">${[r.email,r.phone].filter(Boolean).map(esc).join(" · ")}</small></span><span class="tag ${d<=0?"bad":r.plan==="paid"?"ok":"on"}">${d<=0?"истекла":r.plan==="paid"?"платит":"пробный"} · ${d} дн.</span></div>
+    <small class="d mt8">/${esc(r.slug)} · записей ${r.bookings} (онлайн ${r.online}) · последняя ${r.last_booking?new Date(r.last_booking).toLocaleDateString("ru-RU"):"—"}</small>
+    <div class="row mt14">${r.phone?`<a class="btn sm" target="_blank" rel="noopener" href="${waLink(r.phone)}">WhatsApp</a>`:""}<span class="sp"></span><button class="btn sm" onclick="extend('${r.id}',31,${CFG.priceMonth})">+ месяц</button><button class="btn sm pri" onclick="extend('${r.id}',366,${CFG.priceYear})">+ год</button></div></div>`}).join("")||'<div class="empty">Пока никто не зарегистрировался</div>'}</div>`;
+}
+async function extend(id,days,amount){if(!confirm(`Продлить на ${days} дн. (оплата ${som(amount)})?`))return;
+  const {data,error}=await sb.rpc("admin_extend",{p_id:id,p_days:days,p_amount:amount});
+  if(error)return toast(errText(error));toast("Продлено до "+new Date(data).toLocaleDateString("ru-RU"));loadAdmin()}
+
+/* ================= client-facing booking page ================= */
+let bk={step:1};
+async function renderBook(slug){
+  if(slug){
+    if(!CLOUD){$("#app").innerHTML='<main><div class="empty mt40">Сервер ещё не подключён.</div></main>';return}
+    if(!PUB||PUB.biz.slug!==slug){loader();const {data,error}=await sb.rpc("public_business",{p_slug:slug});
+      if(error||!data){$("#app").innerHTML=`<main><div class="empty mt40">${error?esc(errText(error)):"Страница не найдена. Проверьте ссылку."}</div></main>`;return}
+      PUB=data;bk={step:1};}
+  }else{if(!S)loadDemo();PUB={biz:S.biz,services:activeSvcs(),busy:S.bookings.filter(live).map(b=>({date:b.date,start:b.start,dur:bDur(b)}))}}
+  const B=PUB.biz,own=!slug||(MODE==="cloud"&&S&&S.biz&&S.biz.slug===slug);
+  document.title=B.name+" · онлайн-запись";
+  let body;
+  if(B.paused)body=`<div class="empty">Онлайн-запись временно закрыта.${B.phone?`<br>Позвоните: <a class="lnk" href="tel:${B.phone.replace(/[^\d+]/g,"")}">${esc(B.phone)}</a>`:""}</div>`;
+  else if(!PUB.services.length)body='<div class="empty">Мастер ещё не добавил услуги.</div>';
+  else body=[,bStep1,bStep2,bStep3,bDone][bk.step]();
+  const backAct=bk.step>1&&bk.step<4?"bk.step--;renderBook(PUBSLUG)":own?"bk={step:1};go('/settings')":"";
+  $("#app").innerHTML=`<main style="padding-bottom:0" class="fade">
+   <div class="cover">
+     <div class="row">${backAct?`<button class="icon-btn" onclick="${backAct}" aria-label="Назад">${ICON.back}</button>`:""}<span class="sp"></span>${themeBtn()}</div>
+     <div class="row mt20"><span class="logo">${esc(initials(B.name)[0])}</span><div class="sp"><div class="kick">Онлайн-запись</div><h1 class="h2" style="font-size:38px">${esc(B.name)}</h1></div></div>
+     ${B.about?`<p class="mu mt14">${esc(B.about)}</p>`:""}
+     <div class="mt8" style="font-size:13px;font-weight:600">${B.addr?esc(B.addr)+" · ":""}${B.start}–${B.end}${B.phone?` · <a class="lnk" href="tel:${B.phone.replace(/[^\d+]/g,"")}">${esc(B.phone)}</a>`:""}</div>
+     ${bk.step<4&&!B.paused?`<div class="steps"><i class="on"></i><i class="${bk.step>1?"on":""}"></i><i class="${bk.step>2?"on":""}"></i></div>`:""}
+   </div>
+   <div class="mt20">${body}</div>
+   <p class="mu" style="text-align:center;font-size:12px;padding:26px 0 30px">Работает на <a href="${esc(location.pathname)}#/" style="color:var(--tx);font-weight:700">SM TAP Book</a></p>
+  </main>`;
+}
+Object.defineProperty(window,"PUBSLUG",{get:()=>location.hash.startsWith("#/b/")?location.hash.split("/")[2]:null});
+const psvc=id=>PUB.services.find(s=>s.id===id);
+const pFree=(date,dur)=>slotsCore(PUB.biz,PUB.busy,date,dur);
+function nextOpen(){for(let i=0;i<30;i++){const x=addD(today(),i);if(!PUB.biz.off.includes(pd(x).getDay()))return x}return today()}
+function firstFree(sid){const d=psvc(sid).dur;for(let i=0;i<=PUB.biz.horizon;i++){const x=addD(today(),i);if(pFree(x,d).length)return x}return nextOpen()}
+function bStep1(){return `<h2 class="h2">Выберите услугу</h2><div class="list mt14">${PUB.services.map(s=>`<button class="svc" onclick="bk.svc='${s.id}';bk.time=null;bk.date=firstFree('${s.id}');bk.step=2;renderBook(PUBSLUG)"><span class="dot" style="background:${s.color};width:10px;height:10px"></span><span class="sp"><b>${esc(s.name)}</b><small class="d">${s.dur} мин</small></span><span class="pr">${s.price?som(s.price):"бесплатно"}</span></button>`).join("")}</div>`}
+function bStep2(){
+  const s=psvc(bk.svc),B=PUB.biz;
+  const days=Array.from({length:B.horizon+1},(_,i)=>addD(today(),i));
+  const sl=pFree(bk.date,s.dur);
+  const groups=[["Утро",0,720],["День",720,1020],["Вечер",1020,1440]].map(([l,a,z])=>[l,sl.filter(t=>toM(t)>=a&&toM(t)<z)]).filter(g=>g[1].length);
+  return `<div class="row"><h2 class="h2 sp">Дата и время</h2><button class="tag on" onclick="bk.step=1;renderBook(PUBSLUG)">${esc(s.name)} ✕</button></div>
+  <div class="days mt14">${days.map(d=>{const dd=pd(d),off=B.off.includes(dd.getDay());return `<button class="day ${d===bk.date?"on":""} ${off?"off":""}" ${off?"disabled":""} onclick="bk.date='${d}';bk.time=null;renderBook(PUBSLUG)"><small>${WD[dd.getDay()]}</small><b>${dd.getDate()}</b></button>`}).join("")}</div>
+  <div class="mu mt14">${human(bk.date)}</div>
+  ${groups.length?groups.map(([l,a])=>`<div class="kick mt20">${l}</div><div class="slots mt8">${a.map(t=>`<button class="chip ${bk.time===t?"on":""}" onclick="bk.time='${t}';renderBook(PUBSLUG)">${t}</button>`).join("")}</div>`).join(""):'<div class="empty mt14">На этот день мест нет. Выберите другую дату.</div>'}
+  <div class="sticky-cta"><button class="btn pri w" ${bk.time?"":"disabled"} onclick="bk.step=3;renderBook(PUBSLUG)">${bk.time?"Далее · "+bk.time:"Выберите время"}</button></div>`;
+}
+function bStep3(){const s=psvc(bk.svc),sv=JSON.parse(localStorage.getItem("smtap-me")||"{}");
+  return `<h2 class="h2">Ваши данные</h2>
+  <div class="card mt14"><div class="row"><span class="dot" style="background:${s.color}"></span><b class="sp">${esc(s.name)}</b><span>${som(s.price)}</span></div><div class="mu mt8">${human(bk.date)} в ${bk.time} · ${s.dur} мин${PUB.biz.master?" · мастер "+esc(PUB.biz.master):""}</div></div>
+  <label class="fld"><span>Имя</span><input id="bk-n" autocomplete="name" placeholder="Как к вам обращаться" value="${esc(sv.n)}"></label>
+  <label class="fld"><span>Телефон (WhatsApp)</span><input id="bk-p" type="tel" autocomplete="tel" placeholder="+996 ___ ___ ___" value="${esc(sv.p)}"></label>
+  <label class="fld"><span>Комментарий</span><input id="bk-c" placeholder="Необязательно" maxlength="300"></label>
+  <div class="sticky-cta"><button class="btn pri w" onclick="busyBtn(this,confirmBook)">Записаться</button><p class="mu" style="font-size:12px;text-align:center;margin-top:8px">Без регистрации. Мастер напомнит о визите.</p></div>`}
+async function confirmBook(){
+  const n=$("#bk-n").value.trim(),p=$("#bk-p").value.trim(),cm=$("#bk-c").value.trim();
+  if(n.length<2)return toast("Введите имя");
+  if(digits(p).length<9)return toast("Проверьте номер телефона");
+  const s=psvc(bk.svc);
+  if(PUBSLUG){
+    const {error}=await sb.rpc("book",{p_slug:PUBSLUG,p_service:bk.svc,p_date:bk.date,p_time:bk.time,p_name:n,p_phone:p,p_comment:cm});
+    if(error){toast(errText(error));if(/busy|bad_time/.test(error.message)){PUB=null;await renderBook(PUBSLUG);bk={step:2,svc:s.id,date:bk.date};renderBook(PUBSLUG)}return}
+    PUB.busy.push({date:bk.date,start:bk.time,dur:s.dur});
+    if(S&&S.biz&&S.biz.slug===PUBSLUG)S=null;
+  }else{
+    if(!pFree(bk.date,s.dur).includes(bk.time)){toast(ERR.busy);bk.step=2;return renderBook(null)}
+    const c=await upsertClient(n,p);
+    await DB.addBk({id:uid(),clientId:c.id,serviceId:s.id,date:bk.date,start:bk.time,dur:s.dur,price:s.price,status:"booked",source:"online",comment:cm});
+  }
+  localStorage.setItem("smtap-me",JSON.stringify({n,p}));
+  bk.step=4;bk.name=n;renderBook(PUBSLUG);
+}
+function bDone(){const s=psvc(bk.svc),B=PUB.biz;
+  const st=bk.date.replace(/-/g,"")+"T"+bk.time.replace(":","")+"00",en=bk.date.replace(/-/g,"")+"T"+fromM(toM(bk.time)+s.dur).replace(":","")+"00";
+  const gcal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(s.name+" · "+B.name)}&dates=${st}/${en}&ctz=Asia/Bishkek&location=${encodeURIComponent(B.addr||"")}`;
+  return `<div style="text-align:center"><div class="okmark">${ICON.ok}</div><h2 class="h1" style="font-size:48px">Вы записаны</h2>
+  <p class="mu mt14">${esc(bk.name.split(" ")[0])}, ждём вас ${human(bk.date).toLowerCase()} в <b style="color:var(--tx)">${bk.time}</b></p></div>
+  <div class="card mt20"><div class="row"><span class="dot" style="background:${s.color}"></span><b class="sp">${esc(s.name)}</b><span>${som(s.price)}</span></div>${B.addr?`<div class="mu mt8">${esc(B.addr)}</div>`:""}</div>
+  <div class="${B.addr||B.phone?"g2":"list"} mt14"><a class="btn" target="_blank" rel="noopener" href="${gcal}">В календарь</a>${B.addr?`<a class="btn" target="_blank" rel="noopener" href="https://2gis.kg/bishkek/search/${encodeURIComponent(B.addr)}">Маршрут</a>`:B.phone?`<a class="btn" href="tel:${B.phone.replace(/[^\d+]/g,"")}">Позвонить</a>`:""}</div>
+  ${B.phone?`<a class="btn w mt8" target="_blank" rel="noopener" href="${waLink(B.phone)}">Написать мастеру</a>`:""}
+  <button class="btn w mt8" onclick="bk={step:1};renderBook(PUBSLUG)">Записаться ещё</button>
+  ${!PUBSLUG?`<button class="btn pri w mt14" onclick="bk={step:1};go('/today')">Открыть кабинет мастера</button><p class="mu mt8" style="font-size:12px;text-align:center">Демо: запись уже появилась у мастера в «Сегодня» и в календаре.</p>`:""}`}
+
+/* ================= boot ================= */
+(async function boot(){
+  if(CLOUD){
+    const {data}=await sb.auth.getSession();USER=data.session?data.session.user:null;
+    sb.auth.onAuthStateChange((ev,sess)=>{
+      if(ev==="PASSWORD_RECOVERY")setTimeout(newPwSheet,300);
+      const u=sess?sess.user:null;
+      if((u&&u.id)!==(USER&&USER.id)){USER=u;S=null;if(!location.hash.startsWith("#/b/"))render()}
+    });
+    // owner sees new online bookings without reloading
+    setInterval(async()=>{if(MODE==="cloud"&&USER&&S&&S.biz&&document.visibilityState==="visible"&&!sheetOpen()&&!location.hash.startsWith("#/b/")&&!location.hash.startsWith("#/admin")){const n=S.bookings.length;try{await loadCloud()}catch(e){return}if(S.bookings.length!==n){toast("Новая запись");render()}}},60000);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
